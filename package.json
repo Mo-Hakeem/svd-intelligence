@@ -1,0 +1,37 @@
+{
+  "name": "svd-intelligence",
+  "displayName": "SvdIntel — SVD Peripheral & Register Intelligence",
+  "description": "Silicon-awareness for C/C++ editing: hover and completion for MCU peripheral->register->bitfield names parsed from the target .svd file.",
+  "version": "0.1.0",
+  "publisher": "MohamedHakeem",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/Mo-Hakeem/svd-intelligence.git" },
+  "keywords": ["svd", "cmsis", "peripheral", "register", "hover", "completion", "embedded"],
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Programming Languages", "Other"],
+  "activationEvents": ["onLanguage:c", "onLanguage:cpp"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "SvdIntel",
+      "properties": {
+        "svdintel.svdPath": {
+          "type": "string",
+          "default": "",
+          "description": "Absolute path to the target .svd file. Auto-detected from workspace if empty."
+        },
+        "svdintel.autoDetect": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-detect a .svd file in the workspace when svdPath is empty"
+        }
+      }
+    },
+    "commands": [
+      { "command": "svdintel.selectSvd", "title": "SvdIntel: Select SVD File", "icon": "$(chip)" },
+      { "command": "svdintel.status", "title": "SvdIntel: Show Status", "icon": "$(info)" }
+    ]
+  },
+  "scripts": { "vscode:prepublish": "npm run compile", "compile": "tsc -p ./", "watch": "tsc -watch -p ./", "test": "npm run compile && node --test test/" },
+  "devDependencies": { "@types/node": "^20.0.0", "@types/vscode": "^1.85.0", "typescript": "^5.4.0" }
+}
